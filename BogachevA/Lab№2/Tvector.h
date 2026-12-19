@@ -17,6 +17,10 @@ TVector<ValType>::TVector(int s, int si) {
     }
     else {
         pVector = new ValType[Size - StartIndex];
+
+        for (int i = 0; i < Size - StartIndex; i++) {
+            pVector[i] = ValType();
+        }
     }
 }
 template <class ValType>
