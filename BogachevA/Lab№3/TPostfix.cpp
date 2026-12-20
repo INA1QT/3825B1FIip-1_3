@@ -77,6 +77,9 @@ void TPostfix::CheckFormula() const {
             continue;
         }
         if (isalpha(ch)) {
+            if (!needOperand) {
+                throw FormulaException("Missing operator", i);
+            }
             std::string name;
             while (i < Formula.length() && isalpha(Formula[i])) {
                 name += Formula[i];
@@ -305,7 +308,9 @@ double TPostfix::Calculate(std::istream& input, std::ostream& output) const {
         }
         if (!found) {
             output << item << " = ";
-            input >> value;
+            if (!(input >> value)) {
+                throw std::runtime_error("Wrong variable value");
+            }
             Variable variable;
             variable.name = item;
             variable.value = value;
